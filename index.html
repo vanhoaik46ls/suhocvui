@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Học Vui - Ôn tập Lịch sử THPT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo" onclick="showScreen('home')">
+                <div class="logo-box">S</div>
+                <div>
+                    <h1>Sử Học Vui</h1>
+                    <p>Ôn tập Lịch sử THPT</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <button onclick="showScreen('home')">Trang chủ</button>
+                <button onclick="showScreen('topics')">Chuyên đề</button>
+                <button onclick="showScreen('leaderboard')">BXH</button>
+            </nav>
+            <div class="xp-badge">⚡ <span id="xp-count">120</span> XP</div>
+        </header>
+
+        <section id="screen-home" class="screen">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <span class="badge">Học Sử như chơi game</span>
+                    <h2>Học Sử không khó,<br>có <span class="highlight">Sử Học Vui</span> lo.</h2>
+                    <p>Lật thẻ ghi nhớ, làm quiz leo hạng và theo dõi dòng thời gian trực quan.</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary" onclick="showScreen('topics')">Bắt đầu ngay</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span>🔥 Chuỗi học</span>
+                        <div class="stat-value">5 ngày</div>
+                    </div>
+                    <div class="stat-box">
+                        <span>🏆 Hạng</span>
+                        <div class="stat-value">#4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-topics" class="screen hidden">
+            <div class="section-header">
+                <h2>Kho bài học</h2>
+                <div class="filters">
+                    <select id="grade-filter" onchange="renderTopics()">
+                        <option value="all">Tất cả lớp</option>
+                        <option value="Lớp 11">Lớp 11</option>
+                        <option value="Lớp 12">Lớp 12</option>
+                    </select>
+                </div>
+            </div>
+            <div id="topics-grid" class="grid"></div>
+        </section>
+
+        <section id="screen-quiz" class="screen hidden">
+            <div class="quiz-container">
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+                <div class="quiz-header">
+                    <span id="quiz-info">Câu 1/3</span>
+                    <span id="quiz-score">Điểm: 0</span>
+                </div>
+                <h2 id="quiz-question">Câu hỏi sẽ hiển thị ở đây?</h2>
+                <div id="quiz-options" class="options-grid"></div>
+                <div id="quiz-feedback" class="feedback hidden">
+                    <p id="feedback-text"></p>
+                    <p id="feedback-explanation"></p>
+                    <button class="btn-primary" onclick="nextQuestion()">Tiếp theo</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen hidden">
+            <div class="result-card">
+                <div class="icon-circle">🏆</div>
+                <h2>Hoàn thành!</h2>
+                <p id="result-topic-name"></p>
+                <div class="result-stats">
+                    <div>
+                        <p>Đúng</p>
+                        <h3 id="result-score">0/0</h3>
+                    </div>
+                    <div>
+                        <p>XP</p>
+                        <h3 id="result-xp">+0</h3>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="showScreen('topics')">Học bài khác</button>
+            </div>
+        </section>
+
+        <section id="screen-flashcards" class="screen hidden">
+            <div class="section-header">
+                <h2 id="flash-title">Flashcards</h2>
+                <button class="btn-secondary" onclick="showScreen('topics')">Quay lại</button>
+            </div>
+            <div id="flash-grid" class="grid"></div>
+        </section>
+
+        <section id="screen-timeline" class="screen hidden">
+            <div class="section-header">
+                <h2 id="timeline-title">Dòng thời gian</h2>
+                <button class="btn-secondary" onclick="showScreen('topics')">Quay lại</button>
+            </div>
+            <div id="timeline-list" class="timeline"></div>
+        </section>
+
+        <section id="screen-leaderboard" class="screen hidden">
+            <div class="leaderboard-card">
+                <h2>Bảng vàng Sử học</h2>
+                <div id="leaderboard-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
